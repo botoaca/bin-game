@@ -1,0 +1,19 @@
+<head>
+    <style>
+        body { margin: 0px; overflow: hidden; background-color: black; }
+        canvas.emscripten { border: 0px none; background-color: black; }
+    </style>
+</head>
+<canvas id="c"></canvas>
+<script>
+    function saveFileFromMEMFSToDisk(a, b) {
+        let x = new Blob([FS.readFile(a).buffer]);
+        let l = document.createElement("a");
+        l.href = URL.createObjectURL(x);
+        l.download = b;
+        l.click();
+        URL.revokeObjectURL(l.href);
+    }
+    var Module = {canvas: c};
+</script>
+{{{ SCRIPT }}}

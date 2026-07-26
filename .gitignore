@@ -1,0 +1,5 @@
+libraylib.web.a
+web-raylib/
+web-build/
+bin-game.*
+bin-game
